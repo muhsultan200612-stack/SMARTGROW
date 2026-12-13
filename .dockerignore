@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+private/
+database/
+firmware/
+*.sql
+*.sql.gz
+*.zip
+*.log
+*.bak
+**/secrets.h
+**/secrets.hpp
+**/secrets.local.h
+**/arduino_secrets.h
+**/BACK UP/
+**/BACKUP*/

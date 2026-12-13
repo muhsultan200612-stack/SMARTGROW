@@ -1,0 +1,39 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:${DEV_PORT:-8081}:80"
+    environment:
+      APP_ENV: development
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-dbsmartgarden}
+      DB_USER: ${DB_USER:-smartgrow}
+      DB_PASS: ${DB_PASSWORD:?Isi DB_PASSWORD di .env}
+      TZ: Asia/Makassar
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.75
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-dbsmartgarden}
+      MARIADB_USER: ${DB_USER:-smartgrow}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Isi DB_PASSWORD di .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Isi DB_ROOT_PASSWORD di .env}
+      TZ: Asia/Makassar
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    mem_limit: 512m
+    cpus: 0.75
+volumes:
+  db_data:

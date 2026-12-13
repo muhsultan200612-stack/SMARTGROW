@@ -1,0 +1,21 @@
+/.env
+/.env.*
+!/.env.example
+/private/
+*.sql
+*.sql.gz
+*.zip
+*.log
+*.bak
+**/secrets.h
+**/secrets.hpp
+**/secrets.local.h
+**/arduino_secrets.h
+**/BACK UP/
+**/BACKUP*/
+.DS_Store
+Thumbs.db
+
+# Hanya dua skrip SQL tanpa data privat yang diizinkan.
+!/database/schema.sql
+!/database/safe-migration.sql

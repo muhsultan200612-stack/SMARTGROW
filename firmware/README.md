@@ -1,0 +1,2 @@
+# Firmware
+Tiga sketch sumber dari ZIP asli, disanitasi. Ini referensi lama, bukan konfirmasi sketch yang sedang berjalan di ESP32. Jangan upload ulang. Tambahkan versi aktif setelah menghapus SSID, password, API key dan alamat privat. Untuk VPS HTTPS, gunakan WiFiClientSecure dengan validasi sertifikat; jangan sekadar mengganti http menjadi https atau memakai setInsecure. Simpan konfigurasi perangkat asli secara privat.
